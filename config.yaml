@@ -1,0 +1,85 @@
+# 增强版网络内容爬取工具配置
+
+# 爬虫核心配置
+crawler:
+  max_concurrent_sites: 3        # 最大并发网站数
+  request_timeout: 30            # 请求超时（秒）
+  retry_times: 3                 # 重试次数
+  retry_delay: 2                 # 重试延迟（秒）
+  user_agent_rotation: true      # 轮换User-Agent
+  
+# 频率限制配置
+rate_limit:
+  requests_per_second: 2         # 每秒最大请求数
+  delay_between_chapters: 1.5    # 章节间延迟（秒）
+  delay_variance: 0.5            # 延迟随机变化范围（秒）
+  respect_robots_txt: true       # 遵守robots.txt
+  
+# 输出配置
+output:
+  base_dir: "~/Downloads/NovelCrawler"  # 输出基础目录
+  format: "txt"                  # 默认格式: txt, html, epub
+  merge_chapters: true           # 是否合并章节
+  keep_individual: false         # 是否保留单章文件
+  encoding: "utf-8"              # 文件编码
+  
+# 目录系统配置
+catalog:
+  enabled: true                  # 启用目录系统
+  organize_by: "date"            # 组织方式: date, site, genre
+  create_index: true             # 创建索引文件
+  export_formats: ["json", "html"]  # 索引导出格式
+  
+# 进度显示配置
+progress:
+  enabled: true                  # 启用进度显示
+  refresh_rate: 1.0              # 刷新频率（秒）
+  show_eta: true                 # 显示预计剩余时间
+  show_speed: true               # 显示下载速度
+  
+# 人工验证配置
+verification:
+  auto_detect: true              # 自动检测验证
+  browser: "chrome"              # 浏览器类型
+  headless: false                # 是否无头模式（验证时需显示）
+  timeout: 300                   # 验证超时（秒）
+  
+# 网站适配器配置
+adapters:
+  czbooks:
+    enabled: true
+    base_url: "https://czbooks.net"
+    name: "CZBooks"
+    language: "zh-tw"
+    
+  wfxs:
+    enabled: true
+    base_url: "https://m.wfxs.tw"
+    name: "微风小说"
+    language: "zh-tw"
+    
+  fanqienovel:
+    enabled: true
+    base_url: "https://fanqienovel.com"
+    name: "番茄小说"
+    language: "zh-cn"
+    verification_required: true    # 可能需要验证
+    
+  shuku52:
+    enabled: true
+    base_url: "https://www.52shuku.net"
+    name: "52书库"
+    language: "zh-cn"
+    
+  quanben:
+    enabled: true
+    base_url: "https://www.quanben.io"
+    name: "全本小说"
+    language: "zh-cn"
+
+# 日志配置
+logging:
+  level: "INFO"                  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  file: "logs/crawler.log"       # 日志文件路径
+  max_size: "10MB"               # 单个日志文件最大大小
+  backup_count: 5                # 保留的日志文件数量
